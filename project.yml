@@ -1,0 +1,45 @@
+name: DiskCleaner
+options:
+  bundleIdPrefix: dev.local
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+packages:
+  DiskCleanerKit:
+    path: Kit
+targets:
+  DiskCleaner:
+    type: application
+    platform: macOS
+    sources:
+      - App
+    dependencies:
+      - package: DiskCleanerKit
+        product: DiskCleanerKit
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: DiskCleaner
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.utilities
+        NSDesktopFolderUsageDescription: DiskCleaner measures the files in your Desktop folder to show how much space they use.
+        NSDocumentsFolderUsageDescription: DiskCleaner measures the files in your Documents folder to show how much space they use.
+        NSDownloadsFolderUsageDescription: DiskCleaner measures the files in your Downloads folder to show how much space they use.
+        NSRemovableVolumesUsageDescription: DiskCleaner measures the files on this volume to show how much space they use.
+        NSNetworkVolumesUsageDescription: DiskCleaner measures the files on this volume to show how much space they use.
+        NSAppleEventsUsageDescription: DiskCleaner asks Finder to empty the Trash when you choose Empty Trash.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.local.DiskCleaner
+        PRODUCT_NAME: DiskCleaner
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        DEAD_CODE_STRIPPING: YES
